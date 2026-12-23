@@ -8,6 +8,8 @@ public class Producto {
     private Integer precio;
     private Date fechaRegistro;
 
+    private Categoria categoria;
+
     public Producto() {
     }
 
@@ -50,8 +52,16 @@ public class Producto {
         this.fechaRegistro = fechaRegistro;
     }
 
+    public Categoria getCategoria() {
+        return categoria;
+    }
+
+    public void setCategoria(Categoria categoria) {
+        this.categoria = categoria;
+    }
+
     @Override
     public String toString() {
-        return id +" | " +nombre +" | " + precio +" | " +fechaRegistro;
+        return id +" | " +nombre +" | " + precio +" | " +fechaRegistro+ " | "+categoria.getNombre();
     }
 }

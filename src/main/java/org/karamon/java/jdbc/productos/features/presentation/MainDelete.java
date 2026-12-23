@@ -17,7 +17,7 @@ public class MainDelete {
             System.out.println("=========== LISTAR POR ID ===========");
             System.out.println( productoRepositorio.porId(2L));
             System.out.println("=========== ELIMINAR POR ID ===========");
-            productoRepositorio.eliminar(5L);
+            productoRepositorio.eliminar(6L);
             System.out.println("=========== LISTAR TRAS ELIMINAR ===========");
             productoRepositorio.listar().forEach(System.out::println);
         }catch (SQLException sqlException){
