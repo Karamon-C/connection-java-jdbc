@@ -10,7 +10,6 @@ import java.sql.SQLException;
 
 public class MainDelete {
     public static void main(String[] args) {
-        try(Connection connection = ConnectionDataBase.getInstance()) {
             Repositorio<Producto> productoRepositorio = new ProductoRepositorioImpl();
             System.out.println("=========== LISTADO COMPLETO ===========");
             productoRepositorio.listar().forEach(System.out::println);
@@ -20,8 +19,6 @@ public class MainDelete {
             productoRepositorio.eliminar(6L);
             System.out.println("=========== LISTAR TRAS ELIMINAR ===========");
             productoRepositorio.listar().forEach(System.out::println);
-        }catch (SQLException sqlException){
-            sqlException.printStackTrace();
-        }
+
     }
 }

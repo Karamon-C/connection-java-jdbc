@@ -16,9 +16,10 @@ public class ProductoRepositorioImpl implements Repositorio<Producto> {
     @Override
     public List<Producto> listar() {
         List<Producto> productoList = new ArrayList<>();
-       final String SQL = "SELECT p.*, c.nombre AS categoria FROM productos AS p " +
-               "INNER JOIN categorias AS c ON (p.categoria_id=c.id)";
-        try (Statement stmt = getConnection().createStatement();
+        final String SQL = "SELECT p.*, c.nombre AS categoria FROM productos AS p " +
+                "INNER JOIN categorias AS c ON (p.categoria_id=c.id)";
+        try (Connection connection = getConnection();
+             Statement stmt = connection.createStatement();
              ResultSet rst = stmt.executeQuery(SQL)) {
 
             while (rst.next()) {
@@ -38,8 +39,8 @@ public class ProductoRepositorioImpl implements Repositorio<Producto> {
                 "FROM productos AS p " +
                 "INNER JOIN categorias AS c ON (p.categoria_id = c.id) " +
                 "WHERE p.id = ?";
-        try (PreparedStatement stmt = getConnection().prepareStatement(SQL)) {
-
+        try (Connection connection = getConnection();
+             PreparedStatement stmt = connection.prepareStatement(SQL)) {
             stmt.setLong(1, id);
 
             try (ResultSet rst = stmt.executeQuery()) {
@@ -64,10 +65,11 @@ public class ProductoRepositorioImpl implements Repositorio<Producto> {
         } else {
             sqlInsertUpdate = "INSERT INTO productos(nombre,precio,categoria_id,fecha_registro) VALUES(?,?,?,?)";
         }
-        try (PreparedStatement stmt = getConnection().prepareStatement(sqlInsertUpdate)) {
+        try (Connection connection = getConnection();
+             PreparedStatement stmt = connection.prepareStatement(sqlInsertUpdate)) {
             stmt.setString(1, producto.getNombre());
             stmt.setLong(2, producto.getPrecio());
-            stmt.setLong(3,producto.getCategoria().getId());
+            stmt.setLong(3, producto.getCategoria().getId());
             if (producto.getId() != null && producto.getId() > 0) {
                 stmt.setLong(4, producto.getId());
             } else {
@@ -82,9 +84,10 @@ public class ProductoRepositorioImpl implements Repositorio<Producto> {
 
     @Override
     public void eliminar(Long id) {
-          final String SQL = "DELETE FROM productos WHERE id=?";
-        try(PreparedStatement stmt = getConnection().prepareStatement(SQL)) {
-            stmt.setLong(1,id);
+        final String SQL = "DELETE FROM productos WHERE id=?";
+        try (Connection connection = getConnection();
+             PreparedStatement stmt = connection.prepareStatement(SQL)) {
+            stmt.setLong(1, id);
             stmt.executeUpdate();
         } catch (SQLException sqlException) {
             sqlException.printStackTrace();
